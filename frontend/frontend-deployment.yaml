@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: motivation-frontend-deploy
+  labels:
+    app: motivation-frontend-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: motivation-frontend-pod
+  template:
+    metadata:
+      labels:
+        app: motivation-frontend-pod
+    spec:
+      imagePullSecrets:
+        - name: motivation-secret
+      containers:
+        - name: motivation-frontend
+          image: vishwesh126/vish-repos:motivation-frontend
+          ports:
+          - containerPort: 3000
